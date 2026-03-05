@@ -1,0 +1,15 @@
+{
+  "name": "yamlpptx-viewer",
+  "type": "module",
+  "version": "0.1.0",
+  "files": [
+    "yamlpptx_viewer_bg.wasm",
+    "yamlpptx_viewer.js",
+    "yamlpptx_viewer.d.ts"
+  ],
+  "main": "yamlpptx_viewer.js",
+  "types": "yamlpptx_viewer.d.ts",
+  "sideEffects": [
+    "./snippets/*"
+  ]
+}

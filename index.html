@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>yamlpptx Editor</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Toolbar -->
+    <div id="toolbar">
+      <div class="toolbar-group">
+        <span class="toolbar-brand">yamlpptx</span>
+      </div>
+      <div class="toolbar-group">
+        <button id="btn-open-yaml" title="YAML ファイルを開く">Open</button>
+        <button id="btn-save-yaml" title="YAML ファイルを保存">Save</button>
+      </div>
+      <div class="toolbar-group">
+        <button id="btn-template" title="テンプレート PPTX を読み込む">Template</button>
+        <span id="template-name" class="toolbar-label">default</span>
+      </div>
+      <div class="toolbar-group">
+        <button id="btn-images" title="画像を管理">Images</button>
+        <span id="image-count" class="toolbar-label">0</span>
+      </div>
+      <div class="toolbar-group">
+        <button id="btn-code" title="コードスニペットを挿入">Code</button>
+      </div>
+      <div class="toolbar-group toolbar-right">
+        <button id="btn-download" class="btn-primary" title="PPTX をダウンロード" disabled>Download PPTX</button>
+      </div>
+    </div>
+
+    <!-- Main content -->
+    <div id="main">
+      <!-- Left: YAML Editor -->
+      <div id="editor-pane">
+        <div id="editor-container"></div>
+      </div>
+
+      <!-- Splitter -->
+      <div id="splitter"></div>
+
+      <!-- Right: Preview -->
+      <div id="preview-pane">
+        <div id="preview-container">
+          <canvas id="slide-canvas"></canvas>
+          <div id="preview-message">
+            <p>YAML を入力するとプレビューが表示されます</p>
+          </div>
+        </div>
+        <div id="thumbnail-strip"></div>
+        <div id="preview-nav">
+          <button id="btn-prev" disabled>&larr;</button>
+          <span id="slide-info">-</span>
+          <button id="btn-next" disabled>&rarr;</button>
+          <span class="nav-separator"></span>
+          <button id="btn-layouts">Layouts</button>
+        </div>
+        <div id="inspect-panel" class="hidden"></div>
+      </div>
+    </div>
+
+    <!-- Error panel (above status bar) -->
+    <div id="error-panel" class="hidden"></div>
+
+    <!-- Status bar -->
+    <div id="statusbar">
+      <span id="status-errors"></span>
+      <span id="status-slides"></span>
+      <span id="status-build-time"></span>
+    </div>
+
+    <!-- Hidden file inputs -->
+    <input type="file" id="file-yaml" accept=".yaml,.yml" hidden>
+    <input type="file" id="file-template" accept=".pptx" hidden>
+    <input type="file" id="file-images" accept="image/*" multiple hidden>
+
+    <!-- Code snippet modal -->
+    <div id="code-modal" class="modal hidden">
+      <div class="modal-content code-modal-content">
+        <div class="modal-header">
+          <h3>Insert Code Snippet</h3>
+          <button id="btn-close-code-modal" class="btn-icon">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div class="code-modal-controls">
+            <label>
+              Insert as
+              <div class="code-mode-toggle">
+                <button id="btn-mode-content" class="code-mode-btn active" data-mode="content">content</button>
+                <button id="btn-mode-shape" class="code-mode-btn" data-mode="shape">shape</button>
+              </div>
+            </label>
+            <label>
+              Language
+              <select id="code-lang">
+                <option value="python">Python</option>
+                <option value="javascript">JavaScript</option>
+                <option value="typescript">TypeScript</option>
+                <option value="rust">Rust</option>
+                <option value="go">Go</option>
+                <option value="java">Java</option>
+                <option value="c">C</option>
+                <option value="cpp">C++</option>
+                <option value="shell">Shell</option>
+                <option value="sql">SQL</option>
+              </select>
+            </label>
+            <label>
+              Font
+              <input id="code-font" type="text" value="Consolas" placeholder="Consolas">
+            </label>
+            <label>
+              Size
+              <input id="code-size" type="number" value="" placeholder="auto" min="1" max="100" style="width: 70px;">
+            </label>
+          </div>
+          <div id="code-mode-hint" class="code-mode-hint">content: items for content/body blocks</div>
+          <textarea id="code-input" placeholder="Paste your code here..." rows="14" spellcheck="false"></textarea>
+          <div class="code-modal-preview" id="code-preview"></div>
+          <div class="code-modal-actions">
+            <button id="btn-preview-code">Preview</button>
+            <button id="btn-insert-code" class="btn-primary">Insert</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Image manager modal -->
+    <div id="image-modal" class="modal hidden">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>Images</h3>
+          <button id="btn-close-modal" class="btn-icon">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div id="image-list"></div>
+          <div id="image-drop-zone">
+            <p>Drop images here or <button id="btn-add-images">Browse</button></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="editor.js"></script>
+</body>
+</html>
